@@ -1,18 +1,18 @@
-﻿// Copyright (c) MAS (厦门威光) Corporation. All rights reserved.
+// Copyright (c) MAS (厦门威光) Corporation. All rights reserved.
 // Licensed under the Apache License, Version 2.0. See LICENSE file in the project root for details.
 
 using McProtocolNextDemo.ViewModels.Windows;
 using System.Diagnostics;
-using System.Windows;
 using System.Windows.Input;
 using System.Windows.Navigation;
+using Wpf.Ui.Controls;
 
 namespace McProtocolNextDemo;
 
 /// <summary>
 /// Interaction logic for MainWindow.xaml
 /// </summary>
-public partial class MainWindow : Window {
+public partial class MainWindow : FluentWindow {
     private bool _isMsgAutoScroll = true;
 
     /// <summary>
@@ -28,14 +28,6 @@ public partial class MainWindow : Window {
         DataContext = ViewModel;
         ViewModel.OnMessageUpdated += (_, _) => ScrollToBottom();
         InitializeComponent();
-    }
-
-    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) {
-        if (e.ClickCount == 2) {
-
-        } else {
-            GetWindow((DependencyObject)sender).DragMove();
-        }
     }
 
     private void ScrollToBottom() {

@@ -13,7 +13,6 @@ using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Net.NetworkInformation;
-using System.Windows;
 using System.Windows.Threading;
 
 namespace McProtocolNextDemo.ViewModels.Windows;
@@ -68,11 +67,6 @@ public partial class MainViewModel : ViewModelBase, IDisposable {
     #region 命令
 
     /// <summary>
-    /// 获取关闭窗口命令
-    /// </summary>
-    public MasRelayCommand CloseWindowCommand { get; }
-
-    /// <summary>
     /// 获取切换状态命令
     /// </summary>
     public MasAsyncRelayCommand StateSwitchCommand { get; }
@@ -117,7 +111,6 @@ public partial class MainViewModel : ViewModelBase, IDisposable {
         _messageTimer.Tick += ProcessMessageQueueCallback;
         _messageTimer.Start();
 
-        CloseWindowCommand = new MasRelayCommand(ExecuteCloseWindow);
         StateSwitchCommand = new MasAsyncRelayCommand(ExecuteStateSwitchAsync);
         ClearContentCommand = new MasRelayCommand(_ => InstantMessage.Clear());
         CreateNewWindowCommand = new MasRelayCommand(ExecuteCreateNewWindow);
@@ -181,14 +174,6 @@ public partial class MainViewModel : ViewModelBase, IDisposable {
                 _tipsNotification.Error($"Invalid communication status: {CurrentState}");
                 break;
         }
-    }
-
-    private void ExecuteCloseWindow(object? parameter) {
-        if (parameter is not Window windows) {
-            return;
-        }
-
-        windows.Close();
     }
 
     private void ProcessMessageQueueCallback(object? sender, EventArgs e) {
